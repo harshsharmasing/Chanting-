@@ -1,0 +1,20 @@
+{
+  "name": "Radha Radha Jap",
+  "short_name": "Radha Jap",
+  "description": "A premium Vrindavan-themed mobile app for Radha Radha chanting, digital mala, and spiritual meditation.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#ff8c1a",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "categories": ["utilities", "lifestyle"],
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

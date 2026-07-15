@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --color-saffron-50: #fffaf0;
+  --color-saffron-100: #ffebd3;
+  --color-saffron-200: #ffd1a4;
+  --color-saffron-500: #ff8c1a;
+  --color-saffron-600: #e07000;
+  --color-saffron-700: #b35300;
+
+  --color-gold-50: #fffef0;
+  --color-gold-100: #fffbc2;
+  --color-gold-200: #fff685;
+  --color-gold-500: #eab308;
+  --color-gold-600: #ca8a04;
+  --color-gold-700: #a16207;
+
+  --color-rosepink-50: #fff1f5;
+  --color-rosepink-100: #ffe3ec;
+  --color-rosepink-200: #ffc7d9;
+  --color-rosepink-500: #ff4d88;
+  --color-rosepink-600: #e62260;
+  --color-rosepink-700: #b80d41;
+
+  --color-cream-50: #fffefc;
+  --color-cream-100: #fcf8f0;
+  --color-cream-200: #f7ede2;
+  --color-cream-300: #ebd8c3;
+  --color-cream-900: #2c2217;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
+}
+
+/* Custom Utilities & Base Styles */
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(234, 179, 8, 0.3);
+  border-radius: 4px;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dark .glass-panel {
+  background: rgba(44, 34, 23, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark .glass-card {
+  background: rgba(28, 22, 15, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dark .glass-nav {
+  background: rgba(28, 22, 15, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Safe Area support */
+.safe-pb {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.safe-pt {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Animated custom background particles */
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.particle {
+  position: absolute;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--color-gold-200), var(--color-saffron-200));
+  border-radius: 50%;
+  animation: float 15s infinite linear;
+}
+
+/* Custom animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 15px rgba(254, 240, 138, 0.3);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(254, 240, 138, 0.6);
+  }
+}
+
+.pulse-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+/* Breathing animation for meditation guide */
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.95;
+    box-shadow: 0 0 50px rgba(234, 179, 8, 0.4);
+  }
+}
+
+.breath-guide {
+  animation: breathe 5s infinite ease-in-out;
+}
